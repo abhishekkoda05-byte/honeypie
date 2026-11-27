@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams } from "react-router-dom";
 import API_URL from "./config";
 import socket from "./socket.io/socket";
@@ -137,7 +137,13 @@ function Chat() {
                 setMessage("");
             }
         );
-    }
+    };
+    const bottomRef = useRef();
+    useEffect(() => {
+        bottomRef.current?.scrollIntoView({
+            behaviour : "smooth"
+        });
+    }, [message, loading])
 
     return (
         <div className="chat-page">
@@ -197,7 +203,7 @@ function Chat() {
                     })
 
                 )}
-
+                   <div ref={bottomRef}></div>
             </div>
 
             {error && (
