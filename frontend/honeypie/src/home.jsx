@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import API_URL from "./config"
-import heroImage from "./assets/a2jyodubowiyxlgbdt1l.jpg"
+import heroImage from "./assets/pie.webp"
 import "./css/home.css"
 
 
