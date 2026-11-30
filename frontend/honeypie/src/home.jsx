@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import API_URL from "./config"
-import heroImage from "./assets/pie.webp"
 import "./css/home.css"
+import Hero from "./hero"
 
 
 function Home(){
@@ -62,12 +62,12 @@ function Home(){
       </header>
       <section className="hero">
         <div className="hero-image">
-          <img src={heroImage} alt="Pre-loved fashion" />
+           <Hero/>
         </div>
         <div className="hero-content">
-          <h2 className="hero-title">Exchange and wear it your way</h2>
+          <h2 className="hero-title">Sweety Potatoes🌷</h2>
           <p className="hero-text">
-            Discover unique pre-loved fashion from Honeypie.
+           Do Exist 🫶
           </p>
         </div>
       </section>

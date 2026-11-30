@@ -47,6 +47,7 @@ const io = new Server(server, {
         methods : ["GET", "POST"]
     }
 });
+app.set("io", io)
 //authentication 
 io.use((socket, next) => {
     try{

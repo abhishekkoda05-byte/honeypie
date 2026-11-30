@@ -14,6 +14,7 @@ function Chat() {
     const [loading, setLoading] = useState(true);
     const [sending, setSending] = useState(false);
     const [error, setError] = useState("");
+    const [select, setselect] = useState(null);
 
     const token = localStorage.getItem("honeypieToken");
 
@@ -94,9 +95,18 @@ function Chat() {
         }
 
         socket.on("receive_message", handleReceive);
+        // Listen for deleted messages
+            function handleDeleted(data) {
+                setMessages((previous) =>
+                    previous.filter((item) => item._id !== data.messageId)
+                );
+            }
+
+            socket.on("message_deleted", handleDeleted);
 
         return () => {
             socket.off("receive_message", handleReceive);
+             socket.off("message_deleted", handleDeleted);
         };
 
     }, [userId, currentUserId]);
@@ -143,7 +153,43 @@ function Chat() {
         bottomRef.current?.scrollIntoView({
             behaviour : "smooth"
         });
-    }, [message, loading])
+    }, [message, loading]);
+
+    //delete
+    // Delete message
+async function handleDelete(messageId) {
+    try {
+        setError("");
+
+        const response = await fetch(
+            `${API_URL}/chat/message/${messageId}`,
+            {
+                method: "DELETE",
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to delete message");
+        }
+
+        // Remove message from our own chat
+        setMessages((previous) =>
+            previous.filter((item) => item._id !== messageId)
+        );
+        alert("deleted messsage")
+
+        // Close the delete menu
+        setselect(null);
+
+    } catch (error) {
+        setError(error.message);
+    }
+}
 
     return (
         <div className="chat-page">
@@ -177,13 +223,31 @@ function Chat() {
                                 }
                             >
 
-                                <div
+                               <div
                                     className={
                                         isMine
                                             ? "chat-bubble chat-bubble-mine"
                                             : "chat-bubble chat-bubble-theirs"
                                     }
+                                    onClick={() => {
+                                        if (isMine) {
+                                            setselect(
+                                                select === item._id ? null : item._id
+                                            );
+                                        }
+                                    }}
                                 >
+                                    {select === item._id && isMine && (
+                                            <button
+                                                className="chat-delete-button"
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                        handleDelete(item._id);
+                                                }}
+                                            >
+                                                🗑️ Delete message
+                                            </button>
+                                        )}
 
                                     <p className="chat-text">
                                         {item.message}
