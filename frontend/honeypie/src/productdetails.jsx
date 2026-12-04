@@ -61,7 +61,7 @@ function ProductDetails({ currentUser }) {
                 <div className="details-images">
 
                     <img
-                        className="hero-image details-main-image"
+                        className="details-main-image"
                         src={product.images?.[selectedImage]?.imageUrl}
                         alt={product.title}
                         width = "150"
