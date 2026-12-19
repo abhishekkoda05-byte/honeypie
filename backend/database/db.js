@@ -7,6 +7,7 @@ async function connectDB(){
       console.log("mongo db connected successfully");
     }catch(error){
         console.error(error.message || "failer to connect mongodb");
+        throw error;
     }
 }
 
