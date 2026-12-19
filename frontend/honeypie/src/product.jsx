@@ -171,10 +171,11 @@ try{
                 <img className="product-thumb" src={item.images?.[0]?.imageUrl} alt={item.title} width="150" />
              <h3 className="product-name">{item.title}</h3>
              <p className="product-cost">₹{item.price}</p>
-           <button className="product-delete" onClick={() => handleDelete(item._id)} disabled={deleteing}>
+               <button className="product-delete" onClick={() => handleDelete(item._id)} disabled={deleteing}>
              {deleteing ? "deleting..." : "delete"}
            </button>
            </Link>
+         
              </>
 )}
         </div>
